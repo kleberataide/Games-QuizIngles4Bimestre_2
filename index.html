@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>English Quiz - CBMDF (24 Questions)</title>
+    <title>English Quiz - CBMDF (Versão Interativa)</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -13,7 +13,7 @@
             padding: 20px;
         }
         .container {
-            max-width: 900px;
+            max-width: 950px;
             margin: auto;
             background: #fff;
             padding: 30px;
@@ -40,11 +40,13 @@
             margin-bottom: 30px;
         }
         .question-item {
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             padding: 15px;
             background-color: #f0f8ff;
             border: 1px solid #cce5ff;
             border-radius: 6px;
+            display: flex; /* Para alinhar figura e conteúdo */
+            gap: 20px;
         }
         .question-item strong {
             display: block;
@@ -52,7 +54,27 @@
             font-size: 1.1em;
             color: #333;
         }
-        /* Estilização para o texto de leitura transcrito */
+        .question-content {
+            flex-grow: 1;
+        }
+        .figure-placeholder {
+            width: 120px;
+            height: 120px;
+            background-color: #e0f2f1;
+            border: 2px solid #00796b;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .figure-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
         .reading-text {
             padding: 15px;
             border: 1px dashed #007bff;
@@ -63,6 +85,7 @@
         .reading-text p {
             margin: 5px 0;
             line-height: 1.5;
+            font-style: italic;
         }
         label {
             display: block;
@@ -72,7 +95,35 @@
         input[type="radio"] {
             margin-right: 10px;
         }
-        button {
+        .action-btn {
+            padding: 5px 10px;
+            margin-top: 8px;
+            margin-right: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .listen-btn {
+            background-color: #ffc107;
+            color: #333;
+        }
+        .translate-btn {
+            background-color: #17a2b8;
+            color: white;
+        }
+        .translation-output {
+            display: block;
+            margin-top: 5px;
+            padding: 5px;
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            border-radius: 4px;
+            font-style: italic;
+            display: none; /* Escondido por padrão */
+        }
+        button[type="button"].submit-btn {
             display: block;
             width: 100%;
             padding: 12px;
@@ -85,7 +136,7 @@
             margin-top: 30px;
             transition: background-color 0.3s;
         }
-        button:hover {
+        button[type="button"].submit-btn:hover {
             background-color: #1e7e34;
         }
         #result {
@@ -105,103 +156,201 @@
 
     <div class="container">
         <h1>📝 English Quiz (24 Questions)</h1>
-        <p><em>Baseado nos materiais de estudo de Inglês fornecidos (PDFs 1, 2 e 3).</em></p>
+        <p><em>Baseado nos materiais de estudo de Inglês fornecidos (PDFs 1, 2 e 3). Utilize os botões para ouvir a pronúncia e ver a tradução das frases.</em></p>
 
         <form id="english-quiz">
 
             <div class="question-group">
-                <h2>1. Vacation Activities (Complete the sentences - eat, buy, travel, take, watch)</h2>
-                <div class="question-item">
-                    <p>1.1. I am going to _____ to the mountains.</p>
-                    <input type="radio" id="q1_1_a" name="q1_1" value="travel"><label for="q1_1_a">travel</label>
-                    <input type="radio" id="q1_1_b" name="q1_1" value="take"><label for="q1_1_b">take</label>
-                    <input type="radio" id="q1_1_c" name="q1_1" value="buy"><label for="q1_1_c">buy</label>
+                <h2>1. Vacation Activities (Complete the sentences)</h2>
+                
+                <div class="question-item" data-full-sentence="I am going to travel to the mountains." data-translation="Eu vou viajar para as montanhas.">
+                    <div class="figure-placeholder">🏞️</div>
+                    <div class="question-content">
+                        <strong>1.1. I am going to _____ to the mountains.</strong>
+                        <input type="radio" id="q1_1_a" name="q1_1" value="travel"><label for="q1_1_a">travel</label>
+                        <input type="radio" id="q1_1_b" name="q1_1" value="take"><label for="q1_1_b">take</label>
+                        <input type="radio" id="q1_1_c" name="q1_1" value="buy"><label for="q1_1_c">buy</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Frase</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
-                <div class="question-item">
-                    <p>1.2. He is going to _____ many pictures.</p>
-                    <input type="radio" id="q1_2_a" name="q1_2" value="travel"><label for="q1_2_a">travel</label>
-                    <input type="radio" id="q1_2_b" name="q1_2" value="take"><label for="q1_2_b">take</label>
-                    <input type="radio" id="q1_2_c" name="q1_2" value="watch"><label for="q1_2_c">watch</label>
+
+                <div class="question-item" data-full-sentence="He is going to take many pictures." data-translation="Ele vai tirar muitas fotos.">
+                    <div class="figure-placeholder">📸</div>
+                    <div class="question-content">
+                        <strong>1.2. He is going to _____ many pictures.</strong>
+                        <input type="radio" id="q1_2_a" name="q1_2" value="travel"><label for="q1_2_a">travel</label>
+                        <input type="radio" id="q1_2_b" name="q1_2" value="take"><label for="q1_2_b">take</label>
+                        <input type="radio" id="q1_2_c" name="q1_2" value="watch"><label for="q1_2_c">watch</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Frase</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
-                <div class="question-item">
-                    <p>1.3. She is going to _____ a new T-shirt.</p>
-                    <input type="radio" id="q1_3_a" name="q1_3" value="watch"><label for="q1_3_a">watch</label>
-                    <input type="radio" id="q1_3_b" name="q1_3" value="eat"><label for="q1_3_b">eat</label>
-                    <input type="radio" id="q1_3_c" name="q1_3" value="buy"><label for="q1_3_c">buy</label>
+
+                <div class="question-item" data-full-sentence="She is going to buy a new T-shirt." data-translation="Ela vai comprar uma nova camiseta.">
+                    <div class="figure-placeholder">👚</div>
+                    <div class="question-content">
+                        <strong>1.3. She is going to _____ a new T-shirt.</strong>
+                        <input type="radio" id="q1_3_a" name="q1_3" value="watch"><label for="q1_3_a">watch</label>
+                        <input type="radio" id="q1_3_b" name="q1_3" value="eat"><label for="q1_3_b">eat</label>
+                        <input type="radio" id="q1_3_c" name="q1_3" value="buy"><label for="q1_3_c">buy</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Frase</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
-                <div class="question-item">
-                    <p>1.4. We are going to _____ a movie.</p>
-                    <input type="radio" id="q1_4_a" name="q1_4" value="watch"><label for="q1_4_a">watch</label>
-                    <input type="radio" id="q1_4_b" name="q1_4" value="eat"><label for="q1_4_b">eat</label>
-                    <input type="radio" id="q1_4_c" name="q1_4" value="take"><label for="q1_4_c">take</label>
+
+                <div class="question-item" data-full-sentence="We are going to watch a movie." data-translation="Nós vamos assistir a um filme.">
+                    <div class="figure-placeholder">🎬</div>
+                    <div class="question-content">
+                        <strong>1.4. We are going to _____ a movie.</strong>
+                        <input type="radio" id="q1_4_a" name="q1_4" value="watch"><label for="q1_4_a">watch</label>
+                        <input type="radio" id="q1_4_b" name="q1_4" value="eat"><label for="q1_4_b">eat</label>
+                        <input type="radio" id="q1_4_c" name="q1_4" value="take"><label for="q1_4_c">take</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Frase</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
-                <div class="question-item">
-                    <p>1.5. They are going to _____ ice cream.</p>
-                    <input type="radio" id="q1_5_a" name="q1_5" value="travel"><label for="q1_5_a">travel</label>
-                    <input type="radio" id="q1_5_b" name="q1_5" value="eat"><label for="q1_5_b">eat</label>
-                    <input type="radio" id="q1_5_c" name="q1_5" value="buy"><label for="q1_5_c">buy</label>
+
+                <div class="question-item" data-full-sentence="They are going to eat ice cream." data-translation="Eles vão comer sorvete.">
+                    <div class="figure-placeholder">🍦</div>
+                    <div class="question-content">
+                        <strong>1.5. They are going to _____ ice cream.</strong>
+                        <input type="radio" id="q1_5_a" name="q1_5" value="travel"><label for="q1_5_a">travel</label>
+                        <input type="radio" id="q1_5_b" name="q1_5" value="eat"><label for="q1_5_b">eat</label>
+                        <input type="radio" id="q1_5_c" name="q1_5" value="buy"><label for="q1_5_c">buy</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Frase</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
             </div>
 
             <div class="question-group">
                 <h2>2. Future Tense (Choose the correct form of 'Be Going to')</h2>
-                <div class="question-item">
-                    <strong>2.1. The kids _____ video games. (✔)</strong>
-                    <input type="radio" id="q2_1_a" name="q2_1" value="are going to play"><label for="q2_1_a">are going to play</label>
-                    <input type="radio" id="q2_1_b" name="q2_1" value="is going to play"><label for="q2_1_b">is going to play</label>
-                    <input type="radio" id="q2_1_c" name="q2_1" value="are not going to play"><label for="q2_1_c">are not going to play</label>
+                
+                <div class="question-item" data-full-sentence="The kids are going to play video games." data-translation="As crianças vão jogar videogame.">
+                    <div class="figure-placeholder">🎮</div>
+                    <div class="question-content">
+                        <strong>2.1. The kids _____ video games. (✔)</strong>
+                        <input type="radio" id="q2_1_a" name="q2_1" value="are going to play"><label for="q2_1_a">are going to play</label>
+                        <input type="radio" id="q2_1_b" name="q2_1" value="is going to play"><label for="q2_1_b">is going to play</label>
+                        <input type="radio" id="q2_1_c" name="q2_1" value="are not going to play"><label for="q2_1_c">are not going to play</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Frase</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
-                <div class="question-item">
-                    <strong>2.2. The dad _____ a book. (✔)</strong>
-                    <input type="radio" id="q2_2_a" name="q2_2" value="are going to read"><label for="q2_2_a">are going to read</label>
-                    <input type="radio" id="q2_2_b" name="q2_2" value="is going to read"><label for="q2_2_b">is going to read</label>
-                    <input type="radio" id="q2_2_c" name="q2_2" value="is not going to read"><label for="q2_2_c">is not going to read</label>
+                
+                <div class="question-item" data-full-sentence="The dad is going to read a book." data-translation="O pai vai ler um livro.">
+                    <div class="figure-placeholder">📖</div>
+                    <div class="question-content">
+                        <strong>2.2. The dad _____ a book. (✔)</strong>
+                        <input type="radio" id="q2_2_a" name="q2_2" value="are going to read"><label for="q2_2_a">are going to read</label>
+                        <input type="radio" id="q2_2_b" name="q2_2" value="is going to read"><label for="q2_2_b">is going to read</label>
+                        <input type="radio" id="q2_2_c" name="q2_2" value="is not going to read"><label for="q2_2_c">is not going to read</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Frase</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
-                <div class="question-item">
-                    <strong>2.3. The kids _____ for the test. (X)</strong>
-                    <input type="radio" id="q2_3_a" name="q2_3" value="are not going to study"><label for="q2_3_a">are not going to study</label>
-                    <input type="radio" id="q2_3_b" name="q2_3" value="is not going to study"><label for="q2_3_b">is not going to study</label>
-                    <input type="radio" id="q2_3_c" name="q2_3" value="are going to study"><label for="q2_3_c">are going to study</label>
+                
+                <div class="question-item" data-full-sentence="The kids are not going to study for the test." data-translation="As crianças não vão estudar para a prova.">
+                    <div class="figure-placeholder">📚</div>
+                    <div class="question-content">
+                        <strong>2.3. The kids _____ for the test. (X)</strong>
+                        <input type="radio" id="q2_3_a" name="q2_3" value="are not going to study"><label for="q2_3_a">are not going to study</label>
+                        <input type="radio" id="q2_3_b" name="q2_3" value="is not going to study"><label for="q2_3_b">is not going to study</label>
+                        <input type="radio" id="q2_3_c" name="q2_3" value="are going to study"><label for="q2_3_c">are going to study</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Frase</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
-                <div class="question-item">
-                    <strong>2.4. She _____ her grandparents on Sunday. (√)</strong>
-                    <input type="radio" id="q2_4_a" name="q2_4" value="are going to see"><label for="q2_4_a">are going to see</label>
-                    <input type="radio" id="q2_4_b" name="q2_4" value="is going to see"><label for="q2_4_b">is going to see</label>
-                    <input type="radio" id="q2_4_c" name="q2_4" value="is not going to see"><label for="q2_4_c">is not going to see</label>
+                
+                <div class="question-item" data-full-sentence="She is going to see her grandparents on Sunday." data-translation="Ela vai ver os avós dela no domingo.">
+                    <div class="figure-placeholder">👵👴</div>
+                    <div class="question-content">
+                        <strong>2.4. She _____ her grandparents on Sunday. (√)</strong>
+                        <input type="radio" id="q2_4_a" name="q2_4" value="are going to see"><label for="q2_4_a">are going to see</label>
+                        <input type="radio" id="q2_4_b" name="q2_4" value="is going to see"><label for="q2_4_b">is going to see</label>
+                        <input type="radio" id="q2_4_c" name="q2_4" value="is not going to see"><label for="q2_4_c">is not going to see</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Frase</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
-                <div class="question-item">
-                    <strong>2.5. He _____ his homework after school. (X)</strong>
-                    <input type="radio" id="q2_5_a" name="q2_5" value="is going to do"><label for="q2_5_a">is going to do</label>
-                    <input type="radio" id="q2_5_b" name="q2_5" value="are not going to do"><label for="q2_5_b">are not going to do</label>
-                    <input type="radio" id="q2_5_c" name="q2_5" value="is not going to do"><label for="q2_5_c">is not going to do</label>
+                
+                <div class="question-item" data-full-sentence="He is not going to do his homework after school." data-translation="Ele não vai fazer o dever de casa depois da escola.">
+                    <div class="figure-placeholder">❌📝</div>
+                    <div class="question-content">
+                        <strong>2.5. He _____ his homework after school. (X)</strong>
+                        <input type="radio" id="q2_5_a" name="q2_5" value="is going to do"><label for="q2_5_a">is going to do</label>
+                        <input type="radio" id="q2_5_b" name="q2_5" value="are not going to do"><label for="q2_5_b">are not going to do</label>
+                        <input type="radio" id="q2_5_c" name="q2_5" value="is not going to do"><label for="q2_5_c">is not going to do</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Frase</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
             </div>
 
             <div class="question-group">
                 <h2>3. Weather Vocabulary (Fill in the blanks)</h2>
-                <div class="question-item">
-                    <strong>3.1. When it is very rainy and windy with lightning, it is a:</strong>
-                    <input type="radio" id="q3_1_a" name="q3_1" value="Cloudy"><label for="q3_1_a">Cloudy</label>
-                    <input type="radio" id="q3_1_b" name="q3_1" value="Storm"><label for="q3_1_b">Storm</label>
-                    <input type="radio" id="q3_1_c" name="q3_1" value="Umbrella"><label for="q3_1_c">Umbrella</label>
+                
+                <div class="question-item" data-full-sentence="When it is very rainy and windy with lightning, it is a Storm." data-translation="Quando está muito chuvoso e ventoso com relâmpagos, é uma tempestade.">
+                    <div class="figure-placeholder">⛈️</div>
+                    <div class="question-content">
+                        <strong>3.1. When it is very rainy and windy with lightning, it is a:</strong>
+                        <input type="radio" id="q3_1_a" name="q3_1" value="Cloudy"><label for="q3_1_a">Cloudy</label>
+                        <input type="radio" id="q3_1_b" name="q3_1" value="Storm"><label for="q3_1_b">Storm</label>
+                        <input type="radio" id="q3_1_c" name="q3_1" value="Umbrella"><label for="q3_1_c">Umbrella</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Frase</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
-                <div class="question-item">
-                    <strong>3.2. When the sun is behind the clouds, it is:</strong>
-                    <input type="radio" id="q3_2_a" name="q3_2" value="Cloudy"><label for="q3_2_a">Cloudy</label>
-                    <input type="radio" id="q3_2_b" name="q3_2" value="Lightning"><label for="q3_2_b">Lightning</label>
-                    <input type="radio" id="q3_2_c" name="q3_2" value="Windy"><label for="q3_2_c">Windy</label>
+                
+                <div class="question-item" data-full-sentence="When the sun is behind the clouds, it is Cloudy." data-translation="Quando o sol está atrás das nuvens, está nublado.">
+                    <div class="figure-placeholder">☁️</div>
+                    <div class="question-content">
+                        <strong>3.2. When the sun is behind the clouds, it is:</strong>
+                        <input type="radio" id="q3_2_a" name="q3_2" value="Cloudy"><label for="q3_2_a">Cloudy</label>
+                        <input type="radio" id="q3_2_b" name="q3_2" value="Lightning"><label for="q3_2_b">Lightning</label>
+                        <input type="radio" id="q3_2_c" name="q3_2" value="Windy"><label for="q3_2_c">Windy</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Frase</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
-                <div class="question-item">
-                    <strong>3.3. When it is rainy, you should use an:</strong>
-                    <input type="radio" id="q3_3_a" name="q3_3" value="Raincoat"><label for="q3_3_a">Raincoat</label>
-                    <input type="radio" id="q3_3_b" name="q3_3" value="Lightning"><label for="q3_3_b">Lightning</label>
-                    <input type="radio" id="q3_3_c" name="q3_3" value="Umbrella"><label for="q3_3_c">Umbrella</label>
+                
+                <div class="question-item" data-full-sentence="When it is rainy, you should use an Umbrella." data-translation="Quando está chuvoso, você deve usar um guarda-chuva.">
+                    <div class="figure-placeholder">☔</div>
+                    <div class="question-content">
+                        <strong>3.3. When it is rainy, you should use an:</strong>
+                        <input type="radio" id="q3_3_a" name="q3_3" value="Raincoat"><label for="q3_3_a">Raincoat</label>
+                        <input type="radio" id="q3_3_b" name="q3_3" value="Lightning"><label for="q3_3_b">Lightning</label>
+                        <input type="radio" id="q3_3_c" name="q3_3" value="Umbrella"><label for="q3_3_c">Umbrella</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Frase</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
-                <div class="question-item">
-                    <strong>3.4. The tree is bending and the leaves are flying. It is:</strong>
-                    <input type="radio" id="q3_4_a" name="q3_4" value="Windy"><label for="q3_4_a">Windy</label>
-                    <input type="radio" id="q3_4_b" name="q3_4" value="Cloudy"><label for="q3_4_b">Cloudy</label>
-                    <input type="radio" id="q3_4_c" name="q3_4" value="Storm"><label for="q3_4_c">Storm</label>
+                
+                <div class="question-item" data-full-sentence="The tree is bending and the leaves are flying. It is Windy." data-translation="A árvore está se curvando e as folhas estão voando. Está ventando.">
+                    <div class="figure-placeholder">💨</div>
+                    <div class="question-content">
+                        <strong>3.4. The tree is bending and the leaves are flying. It is:</strong>
+                        <input type="radio" id="q3_4_a" name="q3_4" value="Windy"><label for="q3_4_a">Windy</label>
+                        <input type="radio" id="q3_4_b" name="q3_4" value="Cloudy"><label for="q3_4_b">Cloudy</label>
+                        <input type="radio" id="q3_4_c" name="q3_4" value="Storm"><label for="q3_4_c">Storm</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Frase</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
             </div>
 
@@ -213,164 +362,290 @@
                     <p>Last summer, Leo visited Egypt with his family. He saw the Great Pyramids. They were amazing! He also saw the Sphinx. He didn't ride a camel, but he took many photos. The weather was very hot and sunny.</p>
                 </div>
                 
-                <div class="question-item">
-                    <strong>4.1. Did Leo ride a camel?</strong>
-                    <input type="radio" id="q4_1_a" name="q4_1" value="Yes, he did."><label for="q4_1_a">Yes, he did.</label>
-                    <input type="radio" id="q4_1_b" name="q4_1" value="No, he didn't."><label for="q4_1_b">No, he didn't.</label>
+                <div class="question-item" data-full-sentence="Did Leo ride a camel?" data-translation="O Leo montou um camelo?">
+                    <div class="figure-placeholder">🐪</div>
+                    <div class="question-content">
+                        <strong>4.1. Did Leo ride a camel?</strong>
+                        <input type="radio" id="q4_1_a" name="q4_1" value="Yes, he did."><label for="q4_1_a">Yes, he did.</label>
+                        <input type="radio" id="q4_1_b" name="q4_1" value="No, he didn't."><label for="q4_1_b">No, he didn't.</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Pergunta</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
-                <div class="question-item">
-                    <strong>4.2. How was the weather in Egypt?</strong>
-                    <input type="radio" id="q4_2_a" name="q4_2" value="It was hot and sunny."><label for="q4_2_a">It was hot and sunny.</label>
-                    <input type="radio" id="q4_2_b" name="q4_2" value="It was cold and windy."><label for="q4_2_b">It was cold and windy.</label>
+                
+                <div class="question-item" data-full-sentence="How was the weather in Egypt?" data-translation="Como estava o clima no Egito?">
+                    <div class="figure-placeholder">☀️🔥</div>
+                    <div class="question-content">
+                        <strong>4.2. How was the weather in Egypt?</strong>
+                        <input type="radio" id="q4_2_a" name="q4_2" value="It was hot and sunny."><label for="q4_2_a">It was hot and sunny.</label>
+                        <input type="radio" id="q4_2_b" name="q4_2" value="It was cold and windy."><label for="q4_2_b">It was cold and windy.</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Pergunta</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
-                <div class="question-item">
-                    <strong>4.3. Who did Leo visit Egypt with?</strong>
-                    <input type="radio" id="q4_3_a" name="q4_3" value="His friends."><label for="q4_3_a">His friends.</label>
-                    <input type="radio" id="q4_3_b" name="q4_3" value="His family."><label for="q4_3_b">His family.</label>
+                
+                <div class="question-item" data-full-sentence="Who did Leo visit Egypt with?" data-translation="Com quem Leo visitou o Egito?">
+                    <div class="figure-placeholder">👨‍👩‍👧‍👦</div>
+                    <div class="question-content">
+                        <strong>4.3. Who did Leo visit Egypt with?</strong>
+                        <input type="radio" id="q4_3_a" name="q4_3" value="His friends."><label for="q4_3_a">His friends.</label>
+                        <input type="radio" id="q4_3_b" name="q4_3" value="His family."><label for="q4_3_b">His family.</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Pergunta</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
-                <div class="question-item">
-                    <strong>4.4. Did Leo take many photos?</strong>
-                    <input type="radio" id="q4_4_a" name="q4_4" value="Yes, he did."><label for="q4_4_a">Yes, he did.</label>
-                    <input type="radio" id="q4_4_b" name="q4_4" value="No, he didn't."><label for="q4_4_b">No, he didn't.</label>
+                
+                <div class="question-item" data-full-sentence="Did Leo take many photos?" data-translation="O Leo tirou muitas fotos?">
+                    <div class="figure-placeholder">📸</div>
+                    <div class="question-content">
+                        <strong>4.4. Did Leo take many photos?</strong>
+                        <input type="radio" id="q4_4_a" name="q4_4" value="Yes, he did."><label for="q4_4_a">Yes, he did.</label>
+                        <input type="radio" id="q4_4_b" name="q4_4" value="No, he didn't."><label for="q4_4_b">No, he didn't.</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Pergunta</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
             </div>
 
             <div class="question-group">
-                <h2>5. World Geography: Wonders and Countries (Match the pair)</h2>
-                <div class="question-item">
-                    <strong>5.1. The Taj Mahal is associated with:</strong>
-                    <input type="radio" id="q5_1_a" name="q5_1" value="Australia"><label for="q5_1_a">Australia</label>
-                    <input type="radio" id="q5_1_b" name="q5_1" value="India"><label for="q5_1_b">India</label>
-                    <input type="radio" id="q5_1_c" name="q5_1" value="Spain"><label for="q5_1_c">Spain</label>
+                <h2>5. World Geography: Wonders and Countries</h2>
+                
+                <div class="question-item" data-full-sentence="The Taj Mahal is associated with India." data-translation="O Taj Mahal está associado à Índia.">
+                    <div class="figure-placeholder">🕌</div>
+                    <div class="question-content">
+                        <strong>5.1. The Taj Mahal is associated with:</strong>
+                        <input type="radio" id="q5_1_a" name="q5_1" value="Australia"><label for="q5_1_a">Australia</label>
+                        <input type="radio" id="q5_1_b" name="q5_1" value="India"><label for="q5_1_b">India</label>
+                        <input type="radio" id="q5_1_c" name="q5_1" value="Spain"><label for="q5_1_c">Spain</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Frase</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
-                <div class="question-item">
-                    <strong>5.2. Kangaroos are associated with:</strong>
-                    <input type="radio" id="q5_2_a" name="q5_2" value="The USA"><label for="q5_2_a">The USA</label>
-                    <input type="radio" id="q5_2_b" name="q5_2" value="Australia"><label for="q5_2_b">Australia</label>
-                    <input type="radio" id="q5_2_c" name="q5_2" value="India"><label for="q5_2_c">India</label>
+                
+                <div class="question-item" data-full-sentence="Kangaroos are associated with Australia." data-translation="Cangurus estão associados à Austrália.">
+                    <div class="figure-placeholder">🦘</div>
+                    <div class="question-content">
+                        <strong>5.2. Kangaroos are associated with:</strong>
+                        <input type="radio" id="q5_2_a" name="q5_2" value="The USA"><label for="q5_2_a">The USA</label>
+                        <input type="radio" id="q5_2_b" name="q5_2" value="Australia"><label for="q5_2_b">Australia</label>
+                        <input type="radio" id="q5_2_c" name="q5_2" value="India"><label for="q5_2_c">India</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Frase</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
-                <div class="question-item">
-                    <strong>5.3. The Statue of Liberty is associated with:</strong>
-                    <input type="radio" id="q5_3_a" name="q5_3" value="Spain"><label for="q5_3_a">Spain</label>
-                    <input type="radio" id="q5_3_b" name="q5_3" value="The USA"><label for="q5_3_b">The USA</label>
-                    <input type="radio" id="q5_3_c" name="q5_3" value="India"><label for="q5_3_c">India</label>
+                
+                <div class="question-item" data-full-sentence="The Statue of Liberty is associated with The USA." data-translation="A Estátua da Liberdade está associada aos EUA.">
+                    <div class="figure-placeholder">🗽</div>
+                    <div class="question-content">
+                        <strong>5.3. The Statue of Liberty is associated with:</strong>
+                        <input type="radio" id="q5_3_a" name="q5_3" value="Spain"><label for="q5_3_a">Spain</label>
+                        <input type="radio" id="q5_3_b" name="q5_3" value="The USA"><label for="q5_3_b">The USA</label>
+                        <input type="radio" id="q5_3_c" name="q5_3" value="India"><label for="q5_3_c">India</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Frase</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
-                <div class="question-item">
-                    <strong>5.4. A lynx (lince) is associated with:</strong>
-                    <input type="radio" id="q5_4_a" name="q5_4" value="Spain"><label for="q5_4_a">Spain</label>
-                    <input type="radio" id="q5_4_b" name="q5_4" value="Australia"><label for="q5_4_b">Australia</label>
-                    <input type="radio" id="q5_4_c" name="q5_4" value="The USA"><label for="q5_4_c">The USA</label>
+                
+                <div class="question-item" data-full-sentence="A lynx is associated with Spain." data-translation="Um lince está associado à Espanha.">
+                    <div class="figure-placeholder">🐈</div>
+                    <div class="question-content">
+                        <strong>5.4. A lynx (lince) is associated with:</strong>
+                        <input type="radio" id="q5_4_a" name="q5_4" value="Spain"><label for="q5_4_a">Spain</label>
+                        <input type="radio" id="q5_4_b" name="q5_4" value="Australia"><label for="q5_4_b">Australia</label>
+                        <input type="radio" id="q5_4_c" name="q5_4" value="The USA"><label for="q5_4_c">The USA</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Frase</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
             </div>
 
             <div class="question-group">
                 <h2>6. World Geography: Continents</h2>
-                <div class="question-item">
-                    <strong>6.1. The Amazon Rainforest is in:</strong>
-                    <input type="radio" id="q6_1_a" name="q6_1" value="North America"><label for="q6_1_a">North America</label>
-                    <input type="radio" id="q6_1_b" name="q6_1" value="South America"><label for="q6_1_b">South America</label>
-                    <input type="radio" id="q6_1_c" name="q6_1" value="Africa"><label for="q6_1_c">Africa</label>
+                
+                <div class="question-item" data-full-sentence="The Amazon Rainforest is in South America." data-translation="A Floresta Amazônica fica na América do Sul.">
+                    <div class="figure-placeholder">🌳🇧🇷</div>
+                    <div class="question-content">
+                        <strong>6.1. The Amazon Rainforest is in:</strong>
+                        <input type="radio" id="q6_1_a" name="q6_1" value="North America"><label for="q6_1_a">North America</label>
+                        <input type="radio" id="q6_1_b" name="q6_1" value="South America"><label for="q6_1_b">South America</label>
+                        <input type="radio" id="q6_1_c" name="q6_1" value="Africa"><label for="q6_1_c">Africa</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Frase</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
-                <div class="question-item">
-                    <strong>6.2. The Great Barrier Reef is in:</strong>
-                    <input type="radio" id="q6_2_a" name="q6_2" value="Asia"><label for="q6_2_a">Asia</label>
-                    <input type="radio" id="q6_2_b" name="q6_2" value="Australia"><label for="q6_2_b">Australia</label>
-                    <input type="radio" id="q6_2_c" name="q6_2" value="Africa"><label for="q6_2_c">Africa</label>
+                
+                <div class="question-item" data-full-sentence="The Great Barrier Reef is in Australia." data-translation="A Grande Barreira de Corais fica na Austrália.">
+                    <div class="figure-placeholder">🐠🇦🇺</div>
+                    <div class="question-content">
+                        <strong>6.2. The Great Barrier Reef is in:</strong>
+                        <input type="radio" id="q6_2_a" name="q6_2" value="Asia"><label for="q6_2_a">Asia</label>
+                        <input type="radio" id="q6_2_b" name="q6_2" value="Australia"><label for="q6_2_b">Australia</label>
+                        <input type="radio" id="q6_2_c" name="q6_2" value="Africa"><label for="q6_2_c">Africa</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Frase</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
-                <div class="question-item">
-                    <strong>6.3. Mount Everest is in:</strong>
-                    <input type="radio" id="q6_3_a" name="q6_3" value="Asia"><label for="q6_3_a">Asia</label>
-                    <input type="radio" id="q6_3_b" name="q6_3" value="South America"><label for="q6_3_b">South America</label>
-                    <input type="radio" id="q6_3_c" name="q6_3" value="North America"><label for="q6_3_c">North America</label>
+                
+                <div class="question-item" data-full-sentence="Mount Everest is in Asia." data-translation="O Monte Everest fica na Ásia.">
+                    <div class="figure-placeholder">⛰️</div>
+                    <div class="question-content">
+                        <strong>6.3. Mount Everest is in:</strong>
+                        <input type="radio" id="q6_3_a" name="q6_3" value="Asia"><label for="q6_3_a">Asia</label>
+                        <input type="radio" id="q6_3_b" name="q6_3" value="South America"><label for="q6_3_b">South America</label>
+                        <input type="radio" id="q6_3_c" name="q6_3" value="North America"><label for="q6_3_c">North America</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Frase</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
-                <div class="question-item">
-                    <strong>6.4. The Victoria Falls is in:</strong>
-                    <input type="radio" id="q6_4_a" name="q6_4" value="Asia"><label for="q6_4_a">Asia</label>
-                    <input type="radio" id="q6_4_b" name="q6_4" value="Africa"><label for="q6_4_b">Africa</label>
-                    <input type="radio" id="q6_4_c" name="q6_4" value="Australia"><label for="q6_4_c">Australia</label>
+                
+                <div class="question-item" data-full-sentence="The Victoria Falls is in Africa." data-translation="As Cataratas Vitória ficam na África.">
+                    <div class="figure-placeholder">💧🌍</div>
+                    <div class="question-content">
+                        <strong>6.4. The Victoria Falls is in:</strong>
+                        <input type="radio" id="q6_4_a" name="q6_4" value="Asia"><label for="q6_4_a">Asia</label>
+                        <input type="radio" id="q6_4_b" name="q6_4" value="Africa"><label for="q6_4_b">Africa</label>
+                        <input type="radio" id="q6_4_c" name="q6_4" value="Australia"><label for="q6_4_c">Australia</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Frase</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
             </div>
 
             <div class="question-group">
                 <h2>7. Reading Comprehension: Short Answers (Maria's Trip to Paris)</h2>
                 <p>Baseado no texto: "Last month, Maria went to Paris, France. Paris is in Europe. She visited the Eiffel Tower and ate a croissant. She did not visit the Louvre Museum. She loved Paris!"</p>
-                <div class="question-item">
-                    <strong>7.1. Did she visit the Louvre Museum?</strong>
-                    <input type="radio" id="q7_1_a" name="q7_1" value="Yes, she did."><label for="q7_1_a">Yes, she did.</label>
-                    <input type="radio" id="q7_1_b" name="q7_1" value="No, she didn't."><label for="q7_1_b">No, she didn't.</label>
+                
+                <div class="question-item" data-full-sentence="Did she visit the Louvre Museum?" data-translation="Ela visitou o Museu do Louvre?">
+                    <div class="figure-placeholder">🖼️</div>
+                    <div class="question-content">
+                        <strong>7.1. Did she visit the Louvre Museum?</strong>
+                        <input type="radio" id="q7_1_a" name="q7_1" value="Yes, she did."><label for="q7_1_a">Yes, she did.</label>
+                        <input type="radio" id="q7_1_b" name="q7_1" value="No, she didn't."><label for="q7_1_b">No, she didn't.</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Pergunta</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
-                <div class="question-item">
-                    <strong>7.2. Did she visit the Eiffel Tower?</strong>
-                    <input type="radio" id="q7_2_a" name="q7_2" value="Yes, she did."><label for="q7_2_a">Yes, she did.</label>
-                    <input type="radio" id="q7_2_b" name="q7_2" value="No, she didn't."><label for="q7_2_b">No, she didn't.</label>
+                
+                <div class="question-item" data-full-sentence="Did she visit the Eiffel Tower?" data-translation="Ela visitou a Torre Eiffel?">
+                    <div class="figure-placeholder">🗼</div>
+                    <div class="question-content">
+                        <strong>7.2. Did she visit the Eiffel Tower?</strong>
+                        <input type="radio" id="q7_2_a" name="q7_2" value="Yes, she did."><label for="q7_2_a">Yes, she did.</label>
+                        <input type="radio" id="q7_2_b" name="q7_2" value="No, she didn't."><label for="q7_2_b">No, she didn't.</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Pergunta</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
-                <div class="question-item">
-                    <strong>7.3. Did she go to Asia?</strong>
-                    <input type="radio" id="q7_3_a" name="q7_3" value="Yes, she did."><label for="q7_3_a">Yes, she did.</label>
-                    <input type="radio" id="q7_3_b" name="q7_3" value="No, she didn't."><label for="q7_3_b">No, she didn't.</label>
+                
+                <div class="question-item" data-full-sentence="Did she go to Asia?" data-translation="Ela foi para a Ásia?">
+                    <div class="figure-placeholder">🌏</div>
+                    <div class="question-content">
+                        <strong>7.3. Did she go to Asia?</strong>
+                        <input type="radio" id="q7_3_a" name="q7_3" value="Yes, she did."><label for="q7_3_a">Yes, she did.</label>
+                        <input type="radio" id="q7_3_b" name="q7_3" value="No, she didn't."><label for="q7_3_b">No, she didn't.</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Pergunta</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
-                <div class="question-item">
-                    <strong>7.4. Did she go to Europe?</strong>
-                    <input type="radio" id="q7_4_a" name="q7_4" value="Yes, she did."><label for="q7_4_a">Yes, she did.</label>
-                    <input type="radio" id="q7_4_b" name="q7_4" value="No, she didn't."><label for="q7_4_b">No, she didn't.</label>
+                
+                <div class="question-item" data-full-sentence="Did she go to Europe?" data-translation="Ela foi para a Europa?">
+                    <div class="figure-placeholder">🇪🇺</div>
+                    <div class="question-content">
+                        <strong>7.4. Did she go to Europe?</strong>
+                        <input type="radio" id="q7_4_a" name="q7_4" value="Yes, she did."><label for="q7_4_a">Yes, she did.</label>
+                        <input type="radio" id="q7_4_b" name="q7_4" value="No, she didn't."><label for="q7_4_b">No, she didn't.</label>
+                        <button type="button" class="action-btn listen-btn" onclick="speakSentence(this)">🔊 Ouvir Pergunta</button>
+                        <button type="button" class="action-btn translate-btn" onclick="toggleTranslation(this)">🌐 Traduzir</button>
+                        <span class="translation-output"></span>
+                    </div>
                 </div>
             </div>
 
 
-            <button type="button" onclick="checkAnswers()">Verificar Respostas e Pontuação</button>
+            <button type="button" class="submit-btn" onclick="checkAnswers()">Verificar Respostas e Pontuação</button>
         </form>
 
         <div id="result"></div>
     </div>
 
     <script>
-        // Objeto com as 24 respostas corretas (chaves correspondem aos 'name' dos inputs)
+        // --- FUNÇÕES DE ÁUDIO E TRADUÇÃO ---
+
+        // Função para ler o texto usando Web Speech API
+        function speakSentence(button) {
+            // Pega o elemento pai (question-item)
+            const questionItem = button.closest('.question-item');
+            const textToSpeak = questionItem.getAttribute('data-full-sentence');
+            
+            if ('speechSynthesis' in window && textToSpeak) {
+                const utterance = new SpeechSynthesisUtterance(textToSpeak);
+                // Define a voz para inglês (UK ou US, se disponíveis)
+                utterance.lang = 'en-US'; 
+                // Cancela qualquer fala anterior para evitar sobreposição
+                window.speechSynthesis.cancel(); 
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Desculpe, a funcionalidade de áudio não é suportada ou o texto está vazio.");
+            }
+        }
+
+        // Função para exibir/esconder a tradução
+        function toggleTranslation(button) {
+            const questionItem = button.closest('.question-item');
+            const translationOutput = questionItem.querySelector('.translation-output');
+            const translationText = questionItem.getAttribute('data-translation');
+            
+            if (translationOutput.style.display === 'block') {
+                translationOutput.style.display = 'none';
+                button.textContent = '🌐 Traduzir';
+            } else {
+                translationOutput.textContent = translationText;
+                translationOutput.style.display = 'block';
+                button.textContent = 'Ocultar Tradução';
+            }
+        }
+
+        // --- LÓGICA DO QUIZ (SEM ALTERAÇÃO) ---
+
         const correctAnswers = {
             // Seção 1: Vacation Activities (Q1, PDF 3)
-            q1_1: 'travel',
-            q1_2: 'take',
-            q1_3: 'buy',
-            q1_4: 'watch',
-            q1_5: 'eat',
+            q1_1: 'travel', q1_2: 'take', q1_3: 'buy', q1_4: 'watch', q1_5: 'eat',
             
             // Seção 2: Be Going to (Q2, PDF 3)
-            q2_1: 'are going to play', // Kids (plural) + Affirmative
-            q2_2: 'is going to read',  // Dad (singular) + Affirmative
-            q2_3: 'are not going to study', // Kids (plural) + Negative
-            q2_4: 'is going to see', // She (singular) + Affirmative
-            q2_5: 'is not going to do', // He (singular) + Negative
+            q2_1: 'are going to play', q2_2: 'is going to read', q2_3: 'are not going to study', 
+            q2_4: 'is going to see', q2_5: 'is not going to do',
 
             // Seção 3: Weather Vocabulary (Q3, PDF 3)
-            q3_1: 'Storm', // Rainy, windy, lightning
-            q3_2: 'Cloudy', // Sun behind the clouds
-            q3_3: 'Umbrella', // Use an... to stay dry (assumindo a melhor opção de Q3 no PDF)
-            q3_4: 'Windy', // Tree is bending
+            q3_1: 'Storm', q3_2: 'Cloudy', q3_3: 'Umbrella', q3_4: 'Windy',
 
             // Seção 4: Reading Comprehension - Egypt (Q6, PDF 2)
-            q4_1: "No, he didn't.", // Didn't ride a camel
-            q4_2: "It was hot and sunny.", // Weather was hot and sunny
-            q4_3: "His family.", // Visited with his family
-            q4_4: "Yes, he did.", // He took many photos
+            q4_1: "No, he didn't.", q4_2: "It was hot and sunny.", q4_3: "His family.", q4_4: "Yes, he did.",
 
             // Seção 5: Geography - Wonders (Q4, PDF 2)
-            q5_1: 'India', // Taj Mahal
-            q5_2: 'Australia', // Kangaroos
-            q5_3: 'The USA', // Statue of Liberty
-            q5_4: 'Spain', // A lynx
+            q5_1: 'India', q5_2: 'Australia', q5_3: 'The USA', q5_4: 'Spain',
 
             // Seção 6: Geography - Continents (Q9, PDF 1)
-            q6_1: 'South America', // Amazon Rainforest
-            q6_2: 'Australia', // Great Barrier Reef
-            q6_3: 'Asia', // Mount Everest
-            q6_4: 'Africa', // The Victoria Falls
+            q6_1: 'South America', q6_2: 'Australia', q6_3: 'Asia', q6_4: 'Africa',
             
             // Seção 7: Short Answers (Q7, PDF 1)
-            q7_1: "No, she didn't.", // Did not visit the Louvre Museum
-            q7_2: "Yes, she did.", // Visited the Eiffel Tower
-            q7_3: "No, she didn't.", // Did not go to Asia (went to Europe)
-            q7_4: "Yes, she did." // Paris is in Europe
+            q7_1: "No, she didn't.", q7_2: "Yes, she did.", q7_3: "No, she didn't.", q7_4: "Yes, she did."
         };
-
+        
         function checkAnswers() {
             const quizForm = document.getElementById('english-quiz');
             let score = 0;
@@ -378,7 +653,6 @@
             const resultDiv = document.getElementById('result');
             let allAnswered = true;
 
-            // Iterar sobre todas as respostas corretas e checar com os valores do formulário
             for (const key in correctAnswers) {
                 const selectedElement = quizForm.elements[key];
                 const selectedValue = selectedElement ? selectedElement.value : null;
@@ -401,8 +675,6 @@
                 return;
             }
 
-
-            // --- Exibir Resultado ---
             const percentage = ((score / totalQuestions) * 100).toFixed(0);
             
             resultDiv.style.backgroundColor = '#e6ffed';
@@ -411,16 +683,12 @@
 
             let feedback = '';
             if (percentage < 60) {
-                feedback = 'É preciso revisar os conceitos! Estude o futuro ' +
-                           'com ' +
-                           'Be Going to e o vocabulário de clima.';
+                feedback = 'É preciso revisar os conceitos! Estude o futuro com Be Going to e o vocabulário de clima.';
             } else if (percentage < 85) {
-                feedback = 'Muito bom! Excelente performance. Revise os conceitos de ' +
-                           'geografia e o uso de respostas curtas.';
+                feedback = 'Muito bom! Excelente performance. Revise os conceitos de geografia e o uso de respostas curtas.';
             } else {
                 feedback = 'Parabéns! Excelente! Você demonstrou domínio dos tópicos.';
             }
-
 
             resultDiv.innerHTML = `
                 <p>✅ Sua pontuação final é: <strong>${score} de ${totalQuestions}</strong></p>
