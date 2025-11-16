@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Quiz - CBMDF (24 Questions)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f9fc;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #007bff;
+            text-align: center;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #0056b3;
+            margin-top: 35px;
+            border-left: 5px solid #007bff;
+            padding-left: 10px;
+            background-color: #e9f7ff;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .question-group {
+            margin-bottom: 30px;
+        }
+        .question-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f0f8ff;
+            border: 1px solid #cce5ff;
+            border-radius: 6px;
+        }
+        .question-item strong {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            color: #333;
+        }
+        /* Estilização para o texto de leitura transcrito */
+        .reading-text {
+            padding: 15px;
+            border: 1px dashed #007bff;
+            background-color: #e9f7ff;
+            margin-bottom: 20px;
+            border-radius: 6px;
+        }
+        .reading-text p {
+            margin: 5px 0;
+            line-height: 1.5;
+        }
+        label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #1e7e34;
+        }
+        #result {
+            margin-top: 30px;
+            padding: 20px;
+            border: 3px solid #28a745;
+            background-color: #e6ffed;
+            font-size: 1.3em;
+            font-weight: bold;
+            text-align: center;
+            border-radius: 8px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>📝 English Quiz (24 Questions)</h1>
+        <p><em>Baseado nos materiais de estudo de Inglês fornecidos (PDFs 1, 2 e 3).</em></p>
+
+        <form id="english-quiz">
+
+            <div class="question-group">
+                <h2>1. Vacation Activities (Complete the sentences - eat, buy, travel, take, watch)</h2>
+                <div class="question-item">
+                    <p>1.1. I am going to _____ to the mountains.</p>
+                    <input type="radio" id="q1_1_a" name="q1_1" value="travel"><label for="q1_1_a">travel</label>
+                    <input type="radio" id="q1_1_b" name="q1_1" value="take"><label for="q1_1_b">take</label>
+                    <input type="radio" id="q1_1_c" name="q1_1" value="buy"><label for="q1_1_c">buy</label>
+                </div>
+                <div class="question-item">
+                    <p>1.2. He is going to _____ many pictures.</p>
+                    <input type="radio" id="q1_2_a" name="q1_2" value="travel"><label for="q1_2_a">travel</label>
+                    <input type="radio" id="q1_2_b" name="q1_2" value="take"><label for="q1_2_b">take</label>
+                    <input type="radio" id="q1_2_c" name="q1_2" value="watch"><label for="q1_2_c">watch</label>
+                </div>
+                <div class="question-item">
+                    <p>1.3. She is going to _____ a new T-shirt.</p>
+                    <input type="radio" id="q1_3_a" name="q1_3" value="watch"><label for="q1_3_a">watch</label>
+                    <input type="radio" id="q1_3_b" name="q1_3" value="eat"><label for="q1_3_b">eat</label>
+                    <input type="radio" id="q1_3_c" name="q1_3" value="buy"><label for="q1_3_c">buy</label>
+                </div>
+                <div class="question-item">
+                    <p>1.4. We are going to _____ a movie.</p>
+                    <input type="radio" id="q1_4_a" name="q1_4" value="watch"><label for="q1_4_a">watch</label>
+                    <input type="radio" id="q1_4_b" name="q1_4" value="eat"><label for="q1_4_b">eat</label>
+                    <input type="radio" id="q1_4_c" name="q1_4" value="take"><label for="q1_4_c">take</label>
+                </div>
+                <div class="question-item">
+                    <p>1.5. They are going to _____ ice cream.</p>
+                    <input type="radio" id="q1_5_a" name="q1_5" value="travel"><label for="q1_5_a">travel</label>
+                    <input type="radio" id="q1_5_b" name="q1_5" value="eat"><label for="q1_5_b">eat</label>
+                    <input type="radio" id="q1_5_c" name="q1_5" value="buy"><label for="q1_5_c">buy</label>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <h2>2. Future Tense (Choose the correct form of 'Be Going to')</h2>
+                <div class="question-item">
+                    <strong>2.1. The kids _____ video games. (✔)</strong>
+                    <input type="radio" id="q2_1_a" name="q2_1" value="are going to play"><label for="q2_1_a">are going to play</label>
+                    <input type="radio" id="q2_1_b" name="q2_1" value="is going to play"><label for="q2_1_b">is going to play</label>
+                    <input type="radio" id="q2_1_c" name="q2_1" value="are not going to play"><label for="q2_1_c">are not going to play</label>
+                </div>
+                <div class="question-item">
+                    <strong>2.2. The dad _____ a book. (✔)</strong>
+                    <input type="radio" id="q2_2_a" name="q2_2" value="are going to read"><label for="q2_2_a">are going to read</label>
+                    <input type="radio" id="q2_2_b" name="q2_2" value="is going to read"><label for="q2_2_b">is going to read</label>
+                    <input type="radio" id="q2_2_c" name="q2_2" value="is not going to read"><label for="q2_2_c">is not going to read</label>
+                </div>
+                <div class="question-item">
+                    <strong>2.3. The kids _____ for the test. (X)</strong>
+                    <input type="radio" id="q2_3_a" name="q2_3" value="are not going to study"><label for="q2_3_a">are not going to study</label>
+                    <input type="radio" id="q2_3_b" name="q2_3" value="is not going to study"><label for="q2_3_b">is not going to study</label>
+                    <input type="radio" id="q2_3_c" name="q2_3" value="are going to study"><label for="q2_3_c">are going to study</label>
+                </div>
+                <div class="question-item">
+                    <strong>2.4. She _____ her grandparents on Sunday. (√)</strong>
+                    <input type="radio" id="q2_4_a" name="q2_4" value="are going to see"><label for="q2_4_a">are going to see</label>
+                    <input type="radio" id="q2_4_b" name="q2_4" value="is going to see"><label for="q2_4_b">is going to see</label>
+                    <input type="radio" id="q2_4_c" name="q2_4" value="is not going to see"><label for="q2_4_c">is not going to see</label>
+                </div>
+                <div class="question-item">
+                    <strong>2.5. He _____ his homework after school. (X)</strong>
+                    <input type="radio" id="q2_5_a" name="q2_5" value="is going to do"><label for="q2_5_a">is going to do</label>
+                    <input type="radio" id="q2_5_b" name="q2_5" value="are not going to do"><label for="q2_5_b">are not going to do</label>
+                    <input type="radio" id="q2_5_c" name="q2_5" value="is not going to do"><label for="q2_5_c">is not going to do</label>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <h2>3. Weather Vocabulary (Fill in the blanks)</h2>
+                <div class="question-item">
+                    <strong>3.1. When it is very rainy and windy with lightning, it is a:</strong>
+                    <input type="radio" id="q3_1_a" name="q3_1" value="Cloudy"><label for="q3_1_a">Cloudy</label>
+                    <input type="radio" id="q3_1_b" name="q3_1" value="Storm"><label for="q3_1_b">Storm</label>
+                    <input type="radio" id="q3_1_c" name="q3_1" value="Umbrella"><label for="q3_1_c">Umbrella</label>
+                </div>
+                <div class="question-item">
+                    <strong>3.2. When the sun is behind the clouds, it is:</strong>
+                    <input type="radio" id="q3_2_a" name="q3_2" value="Cloudy"><label for="q3_2_a">Cloudy</label>
+                    <input type="radio" id="q3_2_b" name="q3_2" value="Lightning"><label for="q3_2_b">Lightning</label>
+                    <input type="radio" id="q3_2_c" name="q3_2" value="Windy"><label for="q3_2_c">Windy</label>
+                </div>
+                <div class="question-item">
+                    <strong>3.3. When it is rainy, you should use an:</strong>
+                    <input type="radio" id="q3_3_a" name="q3_3" value="Raincoat"><label for="q3_3_a">Raincoat</label>
+                    <input type="radio" id="q3_3_b" name="q3_3" value="Lightning"><label for="q3_3_b">Lightning</label>
+                    <input type="radio" id="q3_3_c" name="q3_3" value="Umbrella"><label for="q3_3_c">Umbrella</label>
+                </div>
+                <div class="question-item">
+                    <strong>3.4. The tree is bending and the leaves are flying. It is:</strong>
+                    <input type="radio" id="q3_4_a" name="q3_4" value="Windy"><label for="q3_4_a">Windy</label>
+                    <input type="radio" id="q3_4_b" name="q3_4" value="Cloudy"><label for="q3_4_b">Cloudy</label>
+                    <input type="radio" id="q3_4_c" name="q3_4" value="Storm"><label for="q3_4_c">Storm</label>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <h2>4. Reading Comprehension: Leo's Trip to Egypt</h2>
+                
+                <div class="reading-text">
+                    <p><strong>Leo's Trip to Egypt</strong></p>
+                    <p>Last summer, Leo visited Egypt with his family. He saw the Great Pyramids. They were amazing! He also saw the Sphinx. He didn't ride a camel, but he took many photos. The weather was very hot and sunny.</p>
+                </div>
+                
+                <div class="question-item">
+                    <strong>4.1. Did Leo ride a camel?</strong>
+                    <input type="radio" id="q4_1_a" name="q4_1" value="Yes, he did."><label for="q4_1_a">Yes, he did.</label>
+                    <input type="radio" id="q4_1_b" name="q4_1" value="No, he didn't."><label for="q4_1_b">No, he didn't.</label>
+                </div>
+                <div class="question-item">
+                    <strong>4.2. How was the weather in Egypt?</strong>
+                    <input type="radio" id="q4_2_a" name="q4_2" value="It was hot and sunny."><label for="q4_2_a">It was hot and sunny.</label>
+                    <input type="radio" id="q4_2_b" name="q4_2" value="It was cold and windy."><label for="q4_2_b">It was cold and windy.</label>
+                </div>
+                <div class="question-item">
+                    <strong>4.3. Who did Leo visit Egypt with?</strong>
+                    <input type="radio" id="q4_3_a" name="q4_3" value="His friends."><label for="q4_3_a">His friends.</label>
+                    <input type="radio" id="q4_3_b" name="q4_3" value="His family."><label for="q4_3_b">His family.</label>
+                </div>
+                <div class="question-item">
+                    <strong>4.4. Did Leo take many photos?</strong>
+                    <input type="radio" id="q4_4_a" name="q4_4" value="Yes, he did."><label for="q4_4_a">Yes, he did.</label>
+                    <input type="radio" id="q4_4_b" name="q4_4" value="No, he didn't."><label for="q4_4_b">No, he didn't.</label>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <h2>5. World Geography: Wonders and Countries (Match the pair)</h2>
+                <div class="question-item">
+                    <strong>5.1. The Taj Mahal is associated with:</strong>
+                    <input type="radio" id="q5_1_a" name="q5_1" value="Australia"><label for="q5_1_a">Australia</label>
+                    <input type="radio" id="q5_1_b" name="q5_1" value="India"><label for="q5_1_b">India</label>
+                    <input type="radio" id="q5_1_c" name="q5_1" value="Spain"><label for="q5_1_c">Spain</label>
+                </div>
+                <div class="question-item">
+                    <strong>5.2. Kangaroos are associated with:</strong>
+                    <input type="radio" id="q5_2_a" name="q5_2" value="The USA"><label for="q5_2_a">The USA</label>
+                    <input type="radio" id="q5_2_b" name="q5_2" value="Australia"><label for="q5_2_b">Australia</label>
+                    <input type="radio" id="q5_2_c" name="q5_2" value="India"><label for="q5_2_c">India</label>
+                </div>
+                <div class="question-item">
+                    <strong>5.3. The Statue of Liberty is associated with:</strong>
+                    <input type="radio" id="q5_3_a" name="q5_3" value="Spain"><label for="q5_3_a">Spain</label>
+                    <input type="radio" id="q5_3_b" name="q5_3" value="The USA"><label for="q5_3_b">The USA</label>
+                    <input type="radio" id="q5_3_c" name="q5_3" value="India"><label for="q5_3_c">India</label>
+                </div>
+                <div class="question-item">
+                    <strong>5.4. A lynx (lince) is associated with:</strong>
+                    <input type="radio" id="q5_4_a" name="q5_4" value="Spain"><label for="q5_4_a">Spain</label>
+                    <input type="radio" id="q5_4_b" name="q5_4" value="Australia"><label for="q5_4_b">Australia</label>
+                    <input type="radio" id="q5_4_c" name="q5_4" value="The USA"><label for="q5_4_c">The USA</label>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <h2>6. World Geography: Continents</h2>
+                <div class="question-item">
+                    <strong>6.1. The Amazon Rainforest is in:</strong>
+                    <input type="radio" id="q6_1_a" name="q6_1" value="North America"><label for="q6_1_a">North America</label>
+                    <input type="radio" id="q6_1_b" name="q6_1" value="South America"><label for="q6_1_b">South America</label>
+                    <input type="radio" id="q6_1_c" name="q6_1" value="Africa"><label for="q6_1_c">Africa</label>
+                </div>
+                <div class="question-item">
+                    <strong>6.2. The Great Barrier Reef is in:</strong>
+                    <input type="radio" id="q6_2_a" name="q6_2" value="Asia"><label for="q6_2_a">Asia</label>
+                    <input type="radio" id="q6_2_b" name="q6_2" value="Australia"><label for="q6_2_b">Australia</label>
+                    <input type="radio" id="q6_2_c" name="q6_2" value="Africa"><label for="q6_2_c">Africa</label>
+                </div>
+                <div class="question-item">
+                    <strong>6.3. Mount Everest is in:</strong>
+                    <input type="radio" id="q6_3_a" name="q6_3" value="Asia"><label for="q6_3_a">Asia</label>
+                    <input type="radio" id="q6_3_b" name="q6_3" value="South America"><label for="q6_3_b">South America</label>
+                    <input type="radio" id="q6_3_c" name="q6_3" value="North America"><label for="q6_3_c">North America</label>
+                </div>
+                <div class="question-item">
+                    <strong>6.4. The Victoria Falls is in:</strong>
+                    <input type="radio" id="q6_4_a" name="q6_4" value="Asia"><label for="q6_4_a">Asia</label>
+                    <input type="radio" id="q6_4_b" name="q6_4" value="Africa"><label for="q6_4_b">Africa</label>
+                    <input type="radio" id="q6_4_c" name="q6_4" value="Australia"><label for="q6_4_c">Australia</label>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <h2>7. Reading Comprehension: Short Answers (Maria's Trip to Paris)</h2>
+                <p>Baseado no texto: "Last month, Maria went to Paris, France. Paris is in Europe. She visited the Eiffel Tower and ate a croissant. She did not visit the Louvre Museum. She loved Paris!"</p>
+                <div class="question-item">
+                    <strong>7.1. Did she visit the Louvre Museum?</strong>
+                    <input type="radio" id="q7_1_a" name="q7_1" value="Yes, she did."><label for="q7_1_a">Yes, she did.</label>
+                    <input type="radio" id="q7_1_b" name="q7_1" value="No, she didn't."><label for="q7_1_b">No, she didn't.</label>
+                </div>
+                <div class="question-item">
+                    <strong>7.2. Did she visit the Eiffel Tower?</strong>
+                    <input type="radio" id="q7_2_a" name="q7_2" value="Yes, she did."><label for="q7_2_a">Yes, she did.</label>
+                    <input type="radio" id="q7_2_b" name="q7_2" value="No, she didn't."><label for="q7_2_b">No, she didn't.</label>
+                </div>
+                <div class="question-item">
+                    <strong>7.3. Did she go to Asia?</strong>
+                    <input type="radio" id="q7_3_a" name="q7_3" value="Yes, she did."><label for="q7_3_a">Yes, she did.</label>
+                    <input type="radio" id="q7_3_b" name="q7_3" value="No, she didn't."><label for="q7_3_b">No, she didn't.</label>
+                </div>
+                <div class="question-item">
+                    <strong>7.4. Did she go to Europe?</strong>
+                    <input type="radio" id="q7_4_a" name="q7_4" value="Yes, she did."><label for="q7_4_a">Yes, she did.</label>
+                    <input type="radio" id="q7_4_b" name="q7_4" value="No, she didn't."><label for="q7_4_b">No, she didn't.</label>
+                </div>
+            </div>
+
+
+            <button type="button" onclick="checkAnswers()">Verificar Respostas e Pontuação</button>
+        </form>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        // Objeto com as 24 respostas corretas (chaves correspondem aos 'name' dos inputs)
+        const correctAnswers = {
+            // Seção 1: Vacation Activities (Q1, PDF 3)
+            q1_1: 'travel',
+            q1_2: 'take',
+            q1_3: 'buy',
+            q1_4: 'watch',
+            q1_5: 'eat',
+            
+            // Seção 2: Be Going to (Q2, PDF 3)
+            q2_1: 'are going to play', // Kids (plural) + Affirmative
+            q2_2: 'is going to read',  // Dad (singular) + Affirmative
+            q2_3: 'are not going to study', // Kids (plural) + Negative
+            q2_4: 'is going to see', // She (singular) + Affirmative
+            q2_5: 'is not going to do', // He (singular) + Negative
+
+            // Seção 3: Weather Vocabulary (Q3, PDF 3)
+            q3_1: 'Storm', // Rainy, windy, lightning
+            q3_2: 'Cloudy', // Sun behind the clouds
+            q3_3: 'Umbrella', // Use an... to stay dry (assumindo a melhor opção de Q3 no PDF)
+            q3_4: 'Windy', // Tree is bending
+
+            // Seção 4: Reading Comprehension - Egypt (Q6, PDF 2)
+            q4_1: "No, he didn't.", // Didn't ride a camel
+            q4_2: "It was hot and sunny.", // Weather was hot and sunny
+            q4_3: "His family.", // Visited with his family
+            q4_4: "Yes, he did.", // He took many photos
+
+            // Seção 5: Geography - Wonders (Q4, PDF 2)
+            q5_1: 'India', // Taj Mahal
+            q5_2: 'Australia', // Kangaroos
+            q5_3: 'The USA', // Statue of Liberty
+            q5_4: 'Spain', // A lynx
+
+            // Seção 6: Geography - Continents (Q9, PDF 1)
+            q6_1: 'South America', // Amazon Rainforest
+            q6_2: 'Australia', // Great Barrier Reef
+            q6_3: 'Asia', // Mount Everest
+            q6_4: 'Africa', // The Victoria Falls
+            
+            // Seção 7: Short Answers (Q7, PDF 1)
+            q7_1: "No, she didn't.", // Did not visit the Louvre Museum
+            q7_2: "Yes, she did.", // Visited the Eiffel Tower
+            q7_3: "No, she didn't.", // Did not go to Asia (went to Europe)
+            q7_4: "Yes, she did." // Paris is in Europe
+        };
+
+        function checkAnswers() {
+            const quizForm = document.getElementById('english-quiz');
+            let score = 0;
+            const totalQuestions = Object.keys(correctAnswers).length;
+            const resultDiv = document.getElementById('result');
+            let allAnswered = true;
+
+            // Iterar sobre todas as respostas corretas e checar com os valores do formulário
+            for (const key in correctAnswers) {
+                const selectedElement = quizForm.elements[key];
+                const selectedValue = selectedElement ? selectedElement.value : null;
+                
+                if (!selectedValue) {
+                    allAnswered = false;
+                    continue; 
+                }
+
+                if (selectedValue === correctAnswers[key]) {
+                    score++;
+                }
+            }
+            
+            if (!allAnswered) {
+                resultDiv.style.backgroundColor = '#ffcdd2';
+                resultDiv.style.borderColor = '#e53935';
+                resultDiv.innerHTML = '🚨 **Atenção!** Você precisa responder a **todas as 24 questões** para calcular a pontuação final.';
+                resultDiv.style.display = 'block';
+                return;
+            }
+
+
+            // --- Exibir Resultado ---
+            const percentage = ((score / totalQuestions) * 100).toFixed(0);
+            
+            resultDiv.style.backgroundColor = '#e6ffed';
+            resultDiv.style.borderColor = '#28a745';
+            resultDiv.style.display = 'block';
+
+            let feedback = '';
+            if (percentage < 60) {
+                feedback = 'É preciso revisar os conceitos! Estude o futuro ' +
+                           'com ' +
+                           'Be Going to e o vocabulário de clima.';
+            } else if (percentage < 85) {
+                feedback = 'Muito bom! Excelente performance. Revise os conceitos de ' +
+                           'geografia e o uso de respostas curtas.';
+            } else {
+                feedback = 'Parabéns! Excelente! Você demonstrou domínio dos tópicos.';
+            }
+
+
+            resultDiv.innerHTML = `
+                <p>✅ Sua pontuação final é: <strong>${score} de ${totalQuestions}</strong></p>
+                <p>🎯 Aproveitamento: <strong>${percentage}%</strong></p>
+                <p>${feedback}</p>
+            `;
+        }
+    </script>
+</body>
+</html>
